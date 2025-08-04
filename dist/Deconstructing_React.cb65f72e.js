@@ -672,11 +672,11 @@ var _reactDom = require("./react-dom");
 var _react = require("./react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
 var _appCss = require("./App.css");
-const div = /*#__PURE__*/ (0, _reactDefault.default).createElement("div", {
-    className: "container",
-    id: "app",
-    title: "Hello World"
-}, "This is a heading ", /*#__PURE__*/ (0, _reactDefault.default).createElement("b", null, "Bold Tag"));
+// const div = (
+//   <div className="container" id="app" title="Hello World">
+//     This is a heading <b>Bold Tag</b>
+//   </div>
+// );
 function Card({ title, image, brand, price }) {
     console.log(price);
     return /*#__PURE__*/ (0, _reactDefault.default).createElement("div", {
@@ -701,7 +701,11 @@ fetch("https://dummyjson.com/products").then((res)=>res.json()).then((data)=>{
             image: product.thumbnail
         });
     })), document.getElementById("root"));
-});
+}); // const App = () => {
+ //   return <div>App</div>;
+ // };
+ // export default App;
+ // render(<App />, document.getElementById("root"));
 
 },{"./react-dom":"68lWV","./react":"alV8k","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","./App.css":"7g3a6"}],"68lWV":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -719,14 +723,26 @@ function render(reactElement, rootElement) {
             Object.entries(props).forEach(([key, value])=>{
                 if (key !== "children") DOMElement[key] = value;
             });
-            const children = Array.isArray(props.children) ? props.children : [
-                props.children
-            ];
-            children.forEach((child)=>{
+            // const children = Array.isArray(props.children)
+            //   ? props.children
+            //   : [props.children];
+            // children.forEach((child) => {
+            //   if (child == null) return;
+            //   const domChild = createDOMElement(child);
+            //   if (Array.isArray(domChild)) {
+            //     DOMElement.append(...domChild);
+            //   } else {
+            //     DOMElement.append(domChild);
+            //   }
+            // });
+            props.children?.forEach((child)=>{
                 if (child == null) return;
-                const domChild = createDOMElement(child);
-                if (Array.isArray(domChild)) DOMElement.append(...domChild);
-                else DOMElement.append(domChild);
+                if (Array.isArray(child)) DOMElement.append(...child.map((el)=>createDOMElement(el)));
+                else if (typeof child.type === "string") DOMElement.append(createDOMElement(child));
+                else {
+                    const textNode = document.createTextNode(child);
+                    DOMElement.append(textNode);
+                }
             });
         }
         return DOMElement;

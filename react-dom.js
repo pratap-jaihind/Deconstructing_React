@@ -24,18 +24,29 @@ export function render(reactElement, rootElement) {
         }
       });
 
-      const children = Array.isArray(props.children)
-        ? props.children
-        : [props.children];
+      // const children = Array.isArray(props.children)
+      //   ? props.children
+      //   : [props.children];
 
-      children.forEach((child) => {
+      // children.forEach((child) => {
+      //   if (child == null) return;
+
+      //   const domChild = createDOMElement(child);
+      //   if (Array.isArray(domChild)) {
+      //     DOMElement.append(...domChild);
+      //   } else {
+      //     DOMElement.append(domChild);
+      //   }
+      // });
+      props.children?.forEach((child) => {
         if (child == null) return;
-
-        const domChild = createDOMElement(child);
-        if (Array.isArray(domChild)) {
-          DOMElement.append(...domChild);
+        if (Array.isArray(child)) {
+          DOMElement.append(...child.map((el) => createDOMElement(el)));
+        } else if (typeof child.type === "string") {
+          DOMElement.append(createDOMElement(child));
         } else {
-          DOMElement.append(domChild);
+          const textNode = document.createTextNode(child);
+          DOMElement.append(textNode);
         }
       });
     }

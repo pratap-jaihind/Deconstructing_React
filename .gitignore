@@ -1,1 +1,8 @@
+# Node modules (always ignore this)
 node_modules/
+
+# Parcel cache
+.parcel-cache/
+
+# Build output (default dist folder)
+dist/

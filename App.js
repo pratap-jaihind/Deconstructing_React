@@ -2,12 +2,6 @@ import { render } from "./react-dom";
 import React from "./react";
 import "./App.css";
 
-const div = (
-  <div className="container" id="app" title="Hello World">
-    This is a heading <b>Bold Tag</b>
-  </div>
-);
-
 function Card({ title, image, brand, price }) {
   console.log(price);
   return (
@@ -45,3 +39,11 @@ fetch("https://dummyjson.com/products")
       document.getElementById("root")
     );
   });
+
+// const App = () => {
+//   return <div>App</div>;
+// };
+
+// export default App;
+
+// render(<App />, document.getElementById("root"));
