@@ -19,25 +19,17 @@ export function render(reactElement, rootElement) {
 
     if (props) {
       Object.entries(props).forEach(([key, value]) => {
-        if (key !== "children") {
+        if (key === "style" && typeof value === "object") {
+          Object.entries(value).forEach(([styleKey, styleValue]) => {
+            DOMElement.style[styleKey] = styleValue;
+          });
+        } else if (key === "className") {
+          DOMElement.className = value;
+        } else if (key !== "children") {
           DOMElement[key] = value;
         }
       });
 
-      // const children = Array.isArray(props.children)
-      //   ? props.children
-      //   : [props.children];
-
-      // children.forEach((child) => {
-      //   if (child == null) return;
-
-      //   const domChild = createDOMElement(child);
-      //   if (Array.isArray(domChild)) {
-      //     DOMElement.append(...domChild);
-      //   } else {
-      //     DOMElement.append(domChild);
-      //   }
-      // });
       props.children?.forEach((child) => {
         if (child == null) return;
         if (Array.isArray(child)) {
@@ -55,6 +47,7 @@ export function render(reactElement, rootElement) {
   }
 
   const DOMElement = createDOMElement(reactElement);
+  rootElement.innerHTML = ""; // Clear previous content
   if (Array.isArray(DOMElement)) {
     rootElement.append(...DOMElement);
   } else {

@@ -668,46 +668,76 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 
 },{}],"blcJa":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
 var _reactDom = require("./react-dom");
 var _react = require("./react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
 var _appCss = require("./App.css");
-// const div = (
-//   <div className="container" id="app" title="Hello World">
-//     This is a heading <b>Bold Tag</b>
-//   </div>
-// );
-function Card({ title, image, brand, price }) {
-    console.log(price);
-    return /*#__PURE__*/ (0, _reactDefault.default).createElement("div", {
-        className: "card"
-    }, /*#__PURE__*/ (0, _reactDefault.default).createElement("img", {
-        src: image,
-        alt: "iphone"
-    }), /*#__PURE__*/ (0, _reactDefault.default).createElement("div", {
-        className: "card-content"
-    }, /*#__PURE__*/ (0, _reactDefault.default).createElement("h3", null, title), /*#__PURE__*/ (0, _reactDefault.default).createElement("p", null, brand), /*#__PURE__*/ (0, _reactDefault.default).createElement("p", null, /*#__PURE__*/ (0, _reactDefault.default).createElement("b", null, "$", price))));
-}
-fetch("https://dummyjson.com/products").then((res)=>res.json()).then((data)=>{
-    console.log(data);
-    (0, _reactDom.render)(/*#__PURE__*/ (0, _reactDefault.default).createElement("div", {
-        className: "container"
-    }, data.products.map((product)=>{
-        return /*#__PURE__*/ (0, _reactDefault.default).createElement(Card, {
-            key: product.id,
-            title: product.title,
-            brand: product.brand,
-            price: product.price,
-            image: product.thumbnail
-        });
-    })), document.getElementById("root"));
-}); // const App = () => {
- //   return <div>App</div>;
- // };
- // export default App;
- // render(<App />, document.getElementById("root"));
+// function Card({ title, image, brand, price }) {
+//   console.log(price);
+//   return (
+//     <div className="card">
+//       <img src={image} alt="iphone" />
+//       <div className="card-content">
+//         <h3>{title}</h3>
+//         <p>{brand}</p>
+//         <p>
+//           <b>${price}</b>
+//         </p>
+//       </div>
+//     </div>
+//   );
+// }
+// fetch("https://dummyjson.com/products")
+//   .then((res) => res.json())
+//   .then((data) => {
+//     console.log(data);
+//     render(
+//       <div className="container">
+//         {data.products.map((product) => {
+//           return (
+//             <Card
+//               key={product.id}
+//               title={product.title}
+//               brand={product.brand}
+//               price={product.price}
+//               image={product.thumbnail}
+//             />
+//           );
+//         })}
+//       </div>,
+//       document.getElementById("root")
+//     );
+//   });
+const App = ()=>{
+    const [count, setCount] = (0, _react.useState)(0);
+    const [count1, setCount1] = (0, _react.useState)(0);
+    return /*#__PURE__*/ (0, _reactDefault.default).createElement("div", null, /*#__PURE__*/ (0, _reactDefault.default).createElement("h1", {
+        style: {
+            textAlign: "center",
+            color: "green",
+            cursor: "pointer",
+            userSelect: "none"
+        },
+        onclick: ()=>{
+            setCount(count + 1);
+        }
+    }, count), /*#__PURE__*/ (0, _reactDefault.default).createElement("h1", {
+        style: {
+            textAlign: "center",
+            color: "green",
+            cursor: "pointer",
+            userSelect: "none"
+        },
+        onclick: ()=>{
+            setCount1(count1 + 1);
+        }
+    }, count1));
+};
+exports.default = App;
+(0, _reactDom.render)(/*#__PURE__*/ (0, _reactDefault.default).createElement(App, null), document.getElementById("root"));
 
-},{"./react-dom":"68lWV","./react":"alV8k","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","./App.css":"7g3a6"}],"68lWV":[function(require,module,exports,__globalThis) {
+},{"./react-dom":"68lWV","./react":"alV8k","./App.css":"7g3a6","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"68lWV":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "render", ()=>render);
@@ -721,20 +751,12 @@ function render(reactElement, rootElement) {
         const DOMElement = document.createElement(type);
         if (props) {
             Object.entries(props).forEach(([key, value])=>{
-                if (key !== "children") DOMElement[key] = value;
+                if (key === "style" && typeof value === "object") Object.entries(value).forEach(([styleKey, styleValue])=>{
+                    DOMElement.style[styleKey] = styleValue;
+                });
+                else if (key === "className") DOMElement.className = value;
+                else if (key !== "children") DOMElement[key] = value;
             });
-            // const children = Array.isArray(props.children)
-            //   ? props.children
-            //   : [props.children];
-            // children.forEach((child) => {
-            //   if (child == null) return;
-            //   const domChild = createDOMElement(child);
-            //   if (Array.isArray(domChild)) {
-            //     DOMElement.append(...domChild);
-            //   } else {
-            //     DOMElement.append(domChild);
-            //   }
-            // });
             props.children?.forEach((child)=>{
                 if (child == null) return;
                 if (Array.isArray(child)) DOMElement.append(...child.map((el)=>createDOMElement(el)));
@@ -748,6 +770,7 @@ function render(reactElement, rootElement) {
         return DOMElement;
     }
     const DOMElement = createDOMElement(reactElement);
+    rootElement.innerHTML = ""; // Clear previous content
     if (Array.isArray(DOMElement)) rootElement.append(...DOMElement);
     else rootElement.append(DOMElement);
 }
@@ -789,6 +812,12 @@ exports.export = function(dest, destName, get) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "createElement", ()=>createElement);
+parcelHelpers.export(exports, "useState", ()=>useState);
+var _app = require("./App");
+var _appDefault = parcelHelpers.interopDefault(_app);
+var _reactDom = require("./react-dom");
+var _react = require("./react");
+var _reactDefault = parcelHelpers.interopDefault(_react);
 function createElement(type, props, ...children) {
     const reactElement = {
         type,
@@ -799,10 +828,27 @@ function createElement(type, props, ...children) {
     if (children.length > 0) reactElement.props.children = children;
     return reactElement;
 }
+let states = [];
+let stateIndex = 0;
+const useState = (initialValue)=>{
+    states[stateIndex] = states[stateIndex] || initialValue;
+    const localIndex = stateIndex;
+    console.log(states);
+    const setState = (newValue)=>{
+        states[localIndex] = newValue;
+        stateIndex = 0;
+        (0, _reactDom.render)(/*#__PURE__*/ (0, _reactDefault.default).createElement((0, _appDefault.default), null), document.getElementById("root"));
+    };
+    stateIndex++;
+    return [
+        states[localIndex],
+        setState
+    ];
+};
 exports.default = {
     createElement
 };
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"7g3a6":[function() {},{}]},["icAAj","blcJa"], "blcJa", "parcelRequiredcb8", {})
+},{"./App":"blcJa","./react-dom":"68lWV","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","./react":"alV8k"}],"7g3a6":[function() {},{}]},["icAAj","blcJa"], "blcJa", "parcelRequiredcb8", {})
 
 //# sourceMappingURL=Deconstructing_React.cb65f72e.js.map
